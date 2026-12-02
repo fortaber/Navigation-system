@@ -1,9 +1,15 @@
 package models
 
-type Point struct {
-	ID        uint64
-	Name      string
-	Type      string
-	Longitude float32
-	Latitude  float32
+type StudentInfo struct {
+	ID    uint64
+	Name  string
+	Email string
+	Age   uint64
+}
+
+type PointInfo struct {
+	ID    uint64
+	Name  string
+	Email string
+	Age   uint64
 }

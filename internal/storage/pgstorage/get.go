@@ -8,7 +8,7 @@ import (
 	"github.com/pkg/errors"
 )
 
-func (storage *PGstorage) GetStudentInfoByIDs(ctx context.Context, IDs []uint64) ([]*models.Point, error) {
+func (storage *PGstorage) GetStudentInfoByIDs(ctx context.Context, IDs []uint64) ([]*models.StudentInfo, error) {
 	query := storage.getQuery(IDs)
 	queryText, args, err := query.ToSql()
 	if err != nil {
@@ -18,9 +18,9 @@ func (storage *PGstorage) GetStudentInfoByIDs(ctx context.Context, IDs []uint64)
 	if err != nil {
 		return nil, errors.Wrap(err, "quering error")
 	}
-	var students []*models.Point
+	var students []*models.StudentInfo
 	for rows.Next() {
-		var s models.Point
+		var s models.StudentInfo
 		if err := rows.Scan(&s.ID, &s.Name, &s.Email, &s.Age); err != nil {
 			return nil, errors.Wrap(err, "failed to scan row")
 		}

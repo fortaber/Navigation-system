@@ -1,19 +1,17 @@
 package pgstorage
 
-type PointInfo struct {
-	ID        uint64  `db:"id"`
-	Name      string  `db:"name"`
-	Type      string  `db:"type"`
-	Longitude float32 `db:"longitude"`
-	Latitude  float32 `db:"latitude"`
+type StudentInfo struct {
+	ID    uint64 `db:"id"`
+	Name  string `db:"name"`
+	Email string `db:"email"`
+	Age   uint64 `db:"age"`
 }
 
 const (
-	tableName = "map_points"
+	tableName = "studentsInfo"
 
-	IDСolumnName        = "id"
-	NameСolumnName      = "name"
-	TypeСolumnName      = "type"
-	LongitudeСolumnName = "longitude"
-	LatitudeСolumnName  = "latitude"
+	IDСolumnName    = "id"
+	NameСolumnName  = "name"
+	EmailСolumnName = "email"
+	AgeСolumnName   = "age"
 )

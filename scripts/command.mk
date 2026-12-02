@@ -17,7 +17,3 @@ cov:
 .PHONY: mock
 mock:
 	mockery
-
-.PHONY: run
-run:
-	go run main.go
