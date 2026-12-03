@@ -1,5 +1,5 @@
 packages:
-    github.com/fortaber/Navigation-system/internal/services/studentsService:
+    github.com/fortaber/Navigation-system/internal/services/pointsService:
         config:
             dir: "{{.InterfaceDir}}/mocks"
             filename: "mocks.go"

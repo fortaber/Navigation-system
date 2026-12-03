@@ -1,6 +1,50 @@
 version: '3.8'
 
 services:
+  points-service:
+    build:
+      context: .
+      dockerfile: dockerfile
+      args:
+        SERVICE: points-service
+    container_name: points-service
+    restart: unless-stopped
+    ports:
+      - "8080:8080"
+    environment:
+      - REDIS_ADDR=redis:6379
+      - POSTGRES_DSN=postgres://admin:admin@postgres:5432/points
+      - KAFKA_BROKERS=kafka:9094
+    depends_on:
+      redis:
+        condition: service_healthy
+      postgres:
+        condition: service_healthy
+    networks:
+      - nav-sys-net
+
+  # map-service:
+  #   build:
+  #     context: .
+  #     dockerfile: deployments/docker/app.Dockerfile
+  #     args:
+  #       SERVICE: map-service
+  #   container_name: map-service
+  #   restart: unless-stopped
+  #   ports:
+  #     - "8080:8080"
+  #   environment:
+  #     - REDIS_ADDR=redis:6379
+  #     - POSTGRES_DSN=postgres://admin:admin@postgres:5432/points
+  #     - KAFKA_BROKERS=kafka:9094
+  #   depends_on:
+  #     redis:
+  #       condition: service_healthy
+  #     postgres:
+  #       condition: service_healthy
+  #   networks:
+  #     - nav-sys-net
+
   redis:
     image: redis:7-alpine
     container_name: redis
@@ -15,7 +59,7 @@ services:
       timeout: 3s
       retries: 3
     networks:
-    - students-net
+    - nav-sys-net
 
   postgres:
     image: postgres:15-alpine
@@ -24,7 +68,7 @@ services:
     environment:
       POSTGRES_USER: admin
       POSTGRES_PASSWORD: admin
-      POSTGRES_DB: students
+      POSTGRES_DB: points
     ports:
       - "5432:5432"
     volumes:
@@ -35,7 +79,7 @@ services:
       timeout: 3s
       retries: 3
     networks:
-    - students-net
+    - nav-sys-net
 
   kafka:
     image: apache/kafka:latest
@@ -59,7 +103,7 @@ services:
     volumes:
       - kafka_data:/kafka/kraft-combined-logs
     networks:
-      - students-net
+      - nav-sys-net
 
   kafka-ui:
     image: provectuslabs/kafka-ui:latest
@@ -73,7 +117,7 @@ services:
       - KAFKA_CLUSTERS_0_NAME=kraft
       - KAFKA_UI_AUTH_ENABLED=false
     networks:
-      - students-net
+      - nav-sys-net
 
 volumes:
   redis_data:
@@ -82,6 +126,6 @@ volumes:
   kafka_data:
 
 networks:
-  students-net:
-    name: students-net
+  nav-sys-net:
+    name: nav-sys-net
     driver: bridge

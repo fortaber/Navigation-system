@@ -1,4 +1,4 @@
-package student_service_api
+package points_service_api
 
 import (
 	"context"

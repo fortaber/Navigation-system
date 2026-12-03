@@ -3,7 +3,7 @@ database:
   port: 5432
   username: "postgres"
   password: "123"
-  name: "students"
+  name: "points"
   ssl_mode: "disable"
 
 kafka:

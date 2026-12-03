@@ -1,4 +1,4 @@
-package student_service_api
+package points_service_api
 
 import (
 	"context"
@@ -18,7 +18,7 @@ type StudentServiceAPI struct {
 	studentService studentService
 }
 
-func NewStudentServiceAPI(studentService studentService) *StudentServiceAPI {
+func NewPointsServiceAPI(studentService studentService) *StudentServiceAPI {
 	return &StudentServiceAPI{
 		studentService: studentService,
 	}
