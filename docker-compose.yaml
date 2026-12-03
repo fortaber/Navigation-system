@@ -1,5 +1,3 @@
-version: '3.8'
-
 services:
   points-service:
     build:
@@ -11,10 +9,12 @@ services:
     restart: unless-stopped
     ports:
       - "8080:8080"
+    volumes:
+      - ./config.yaml:/app/config.yaml:ro
+      - ./internal/pb/swagger/points_api/points.swagger.json:/app/points.swagger.json:ro
     environment:
-      - REDIS_ADDR=redis:6379
-      - POSTGRES_DSN=postgres://admin:admin@postgres:5432/points
-      - KAFKA_BROKERS=kafka:9094
+      - configPath=/app/config.yaml
+      - swaggerPath=/app/points.swagger.json
     depends_on:
       redis:
         condition: service_healthy
@@ -34,9 +34,7 @@ services:
   #   ports:
   #     - "8080:8080"
   #   environment:
-  #     - REDIS_ADDR=redis:6379
-  #     - POSTGRES_DSN=postgres://admin:admin@postgres:5432/points
-  #     - KAFKA_BROKERS=kafka:9094
+  #     - VARIABLE=value
   #   depends_on:
   #     redis:
   #       condition: service_healthy
@@ -68,13 +66,13 @@ services:
     environment:
       POSTGRES_USER: admin
       POSTGRES_PASSWORD: admin
-      POSTGRES_DB: points
+      POSTGRES_DB: navigation-system
     ports:
       - "5432:5432"
     volumes:
       - postgres_data:/var/lib/postgresql/data
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U admin -d points"] # УКАЗАТЬ СУЩЕСТВУЮЩУЮ БД
+      test: ["CMD-SHELL", "pg_isready -U admin -d postgres"] # УКАЗАТЬ СУЩЕСТВУЮЩУЮ БД
       interval: 5s
       timeout: 3s
       retries: 3
@@ -96,12 +94,12 @@ services:
       - KAFKA_INTER_BROKER_LISTENER_NAME=PLAINTEXT_DOCKER
       - KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR=1
       - KAFKA_GROUP_INITIAL_REBALANCE_DELAY_MS=0
-      - KAFKA_LOG_DIRS=/kafka/kraft-combined-logs
+      # - KAFKA_LOG_DIRS=/kafka/kafka-logs
     ports:
       - "9092:9092"
       - "9094:9094"
     volumes:
-      - kafka_data:/kafka/kraft-combined-logs
+      - kafka_data:/kafka/kafka-logs
     networks:
       - nav-sys-net
 

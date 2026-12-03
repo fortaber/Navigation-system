@@ -10,6 +10,8 @@ RUN CGO_ENABLED=0 go build -ldflags="-s -w" -o /out/app ./cmd/app
 
 FROM alpine:3.20
 RUN apk --no-cache add ca-certificates
-COPY --from=builder /out /usr/local/bin/app
+WORKDIR /app
+ENV HOME=/app
+COPY --from=builder /out/app /usr/local/bin/app
 USER 1000:1000
 ENTRYPOINT ["app"]

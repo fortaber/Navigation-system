@@ -9,15 +9,15 @@ import (
 	"github.com/samber/lo"
 )
 
-func (s *PointsServiceAPI) UpsertStudentInfos(ctx context.Context, req *points_api.GetPointsUpsertRequest) (*points_api.GetPointsUpsertResponce, error) {
-	err := s.pointsService.UpsertPoints(ctx, mapStudentInfo(req.Points))
+func (s *PointsServiceAPI) UpsertPoints(ctx context.Context, req *points_api.GetPointsUpsertRequest) (*points_api.GetPointsUpsertResponce, error) {
+	err := s.pointsService.UpsertPoints(ctx, mapPoints(req.Points))
 	if err != nil {
 		return &points_api.GetPointsUpsertResponce{}, err
 	}
 	return &points_api.GetPointsUpsertResponce{}, nil
 }
 
-func mapStudentInfo(points []*proto_models.PointsUpsertModel) []*models.Point {
+func mapPoints(points []*proto_models.PointsUpsertModel) []*models.Point {
 	return lo.Map(points, func(s *proto_models.PointsUpsertModel, _ int) *models.Point {
 		return &models.Point{
 			Name: s.Name,

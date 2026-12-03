@@ -41,8 +41,8 @@ func (s *PGstorage) initTables() error {
         %v SERIAL PRIMARY KEY,
         %v VARCHAR(100) NOT NULL,
         %v VARCHAR(255) NOT NULL,
-        %v FLOAT(64) NOT NULL,
-		%v FLOAT(64) NOT NULL
+        %v FLOAT(30) NOT NULL,
+		%v FLOAT(30) NOT NULL
     )`, tableName, IDСolumnName, NameСolumnName, TypeСolumnName, LatitudeСolumnName, LongtudeСolumnName)
 	_, err := s.db.Exec(context.Background(), sql)
 	if err != nil {

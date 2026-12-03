@@ -11,21 +11,21 @@ import (
 	"gotest.tools/v3/assert"
 )
 
-type StudentServiceSuite struct {
+type PointsServiceSuite struct {
 	suite.Suite
 	ctx           context.Context
 	pointsStorage *mocks.PointsStorage
 	pointsService *PointsService
 }
 
-func (s *StudentServiceSuite) SetupTest() {
+func (s *PointsServiceSuite) SetupTest() {
 	s.pointsStorage = mocks.NewPointsStorage(s.T())
 	s.ctx = context.Background()
 	s.pointsService = NewPointsService(s.ctx, s.pointsStorage)
 }
 
-func (s *StudentServiceSuite) TestUpsertSuccess() {
-	studentsInfos := []*models.Point{
+func (s *PointsServiceSuite) TestUpsertSuccess() {
+	points := []*models.Point{
 		{
 			ID:   1,
 			Name: "Point",
@@ -35,15 +35,15 @@ func (s *StudentServiceSuite) TestUpsertSuccess() {
 		},
 	}
 
-	s.pointsStorage.EXPECT().UpsertPoints(s.ctx, studentsInfos).Return(nil)
+	s.pointsStorage.EXPECT().UpsertPoints(s.ctx, points).Return(nil)
 
-	err := s.pointsService.UpsertPoints(s.ctx, studentsInfos)
+	err := s.pointsService.UpsertPoints(s.ctx, points)
 
 	assert.NilError(s.T(), err)
 
 }
 
-func (s *StudentServiceSuite) TestUpsertStorageError() {
+func (s *PointsServiceSuite) TestUpsertStorageError() {
 	points := []*models.Point{
 		{
 			ID:   1,
@@ -63,7 +63,7 @@ func (s *StudentServiceSuite) TestUpsertStorageError() {
 
 }
 
-func (s *StudentServiceSuite) TestUpsertEmptyNameError() {
+func (s *PointsServiceSuite) TestUpsertEmptyNameError() {
 	points := []*models.Point{
 		{
 			ID:   1,
@@ -81,5 +81,5 @@ func (s *StudentServiceSuite) TestUpsertEmptyNameError() {
 }
 
 func TestExampleTestSuite(t *testing.T) {
-	suite.Run(t, new(StudentServiceSuite))
+	suite.Run(t, new(PointsServiceSuite))
 }

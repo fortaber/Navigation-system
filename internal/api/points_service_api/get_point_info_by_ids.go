@@ -20,8 +20,8 @@ func (s *PointsServiceAPI) GetPointsByIDs(ctx context.Context, req *points_api.G
 	return &points_api.GetPointsByIDsResponse{Points: mapPointsByResponce(responce)}, nil
 }
 
-func mapPointsByResponce(studentInfo []*models.Point) []*proto_models.PointsModel {
-	return lo.Map(studentInfo, func(s *models.Point, _ int) *proto_models.PointsModel {
+func mapPointsByResponce(points []*models.Point) []*proto_models.PointsModel {
+	return lo.Map(points, func(s *models.Point, _ int) *proto_models.PointsModel {
 		return &proto_models.PointsModel{
 			Id:   s.ID,
 			Name: s.Name,

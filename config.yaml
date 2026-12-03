@@ -1,20 +1,16 @@
 database:
-  host: "localhost"
+  host: "postgres"
   port: 5432
-  username: "postgres"
-  password: "123"
-  name: "points"
+  username: "admin"
+  password: "admin"
+  name: "navigation-system"
   ssl_mode: "disable"
 
 kafka:
-  host: "localhost"
+  host: "kafka"
   port: 9092
-  student_info_upsert_topic_name: "studens_info_upsert"
-  student_info_event_topic_name: "studens_info_event"
-
-StudentServiceSettings:
-  minNameLen: 1
-  maxNameLen: 50
+  points_upsert_topic_name: "points_upsert"
+  points_event_topic_name: "points_event"
 
 GroupServiceSettings:
   httpAddr: ""

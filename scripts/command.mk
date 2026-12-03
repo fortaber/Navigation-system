@@ -17,3 +17,7 @@ cov:
 .PHONY: mock
 mock:
 	mockery
+
+.PHONY: build
+build:
+	docker compose build points-service
