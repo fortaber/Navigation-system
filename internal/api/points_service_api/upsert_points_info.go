@@ -5,24 +5,25 @@ import (
 
 	"github.com/fortaber/Navigation-system/internal/models"
 	proto_models "github.com/fortaber/Navigation-system/internal/pb/models"
-	"github.com/fortaber/Navigation-system/internal/pb/students_api"
+	"github.com/fortaber/Navigation-system/internal/pb/points_api"
 	"github.com/samber/lo"
 )
 
-func (s *StudentServiceAPI) UpsertStudentInfos(ctx context.Context, req *students_api.GetStudentInfoUpsertRequest) (*students_api.GetStudentInfoUpsertResponce, error) {
-	err := s.studentService.UpsertStudentInfo(ctx, mapStudentInfo(req.Students))
+func (s *PointsServiceAPI) UpsertStudentInfos(ctx context.Context, req *points_api.GetPointsUpsertRequest) (*points_api.GetPointsUpsertResponce, error) {
+	err := s.pointsService.UpsertPoints(ctx, mapStudentInfo(req.Points))
 	if err != nil {
-		return &students_api.GetStudentInfoUpsertResponce{}, err
+		return &points_api.GetPointsUpsertResponce{}, err
 	}
-	return &students_api.GetStudentInfoUpsertResponce{}, nil
+	return &points_api.GetPointsUpsertResponce{}, nil
 }
 
-func mapStudentInfo(studentInfo []*proto_models.StudentsUpsertModel) []*models.StudentInfo {
-	return lo.Map(studentInfo, func(s *proto_models.StudentsUpsertModel, _ int) *models.StudentInfo {
-		return &models.StudentInfo{
-			Name:  s.Name,
-			Age:   s.Age,
-			Email: s.Email,
+func mapStudentInfo(points []*proto_models.PointsUpsertModel) []*models.Point {
+	return lo.Map(points, func(s *proto_models.PointsUpsertModel, _ int) *models.Point {
+		return &models.Point{
+			Name: s.Name,
+			Type: s.Type,
+			Lati: s.Lati,
+			Long: s.Long,
 		}
 	})
 }

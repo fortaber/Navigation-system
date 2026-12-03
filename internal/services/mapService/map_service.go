@@ -11,8 +11,8 @@ type MapService struct {
 }
 
 type MapStorage interface {
-	// GetPointsInfoByIDs(ctx context.Context, IDs []uint64) ([]*models.PointInfo, error)
-	UpsertPointInfo(ctx context.Context, pointInfos []*models.PointInfo) error
+	// GetPointsByIDs(ctx context.Context, IDs []uint64) ([]*models.PointInfo, error)
+	UpsertPointInfo(ctx context.Context, pointInfos []*models.Point) error
 }
 
 func NewMapService(ctx context.Context, storage MapStorage) *MapService {
@@ -21,9 +21,6 @@ func NewMapService(ctx context.Context, storage MapStorage) *MapService {
 	}
 }
 
-
-
 // func (s *MapService) UpsertPointInfo(ctx context.Context, pointInfos []*models.PointInfo) error {
 // 	return s.PointsStorage.UpsertPointInfo(ctx, pointInfos)
 // }
-

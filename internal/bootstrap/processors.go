@@ -1,10 +1,10 @@
 package bootstrap
 
 import (
-	pointsinfoprocessor "github.com/fortaber/Navigation-system/internal/services/processors/points_info_processor"
 	"github.com/fortaber/Navigation-system/internal/services/pointsService"
+	pointsprocessor "github.com/fortaber/Navigation-system/internal/services/processors/points_processor"
 )
 
-func InitPointsInfoProcessor(pointsService *pointsService.PointsService) *pointsinfoprocessor.PointsInfoProcessor {
-	return pointsinfoprocessor.NewPointsInfoProcessor(pointsService)
+func InitPointsProcessor(pointsService *pointsService.PointsService) *pointsprocessor.PointsProcessor {
+	return pointsprocessor.NewPointsProcessor(pointsService)
 }

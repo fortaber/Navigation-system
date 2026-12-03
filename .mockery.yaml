@@ -6,4 +6,4 @@ packages:
             pkgname: "mocks"
             structname: "{{.InterfaceName}}"
         interfaces:
-            StudentStorage:
+            PointsStorage:

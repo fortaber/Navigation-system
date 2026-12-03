@@ -6,7 +6,7 @@ services:
       context: .
       dockerfile: dockerfile
       args:
-        SERVICE: points-service
+        SERVICE: app
     container_name: points-service
     restart: unless-stopped
     ports:
@@ -74,7 +74,7 @@ services:
     volumes:
       - postgres_data:/var/lib/postgresql/data
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U admin"]
+      test: ["CMD-SHELL", "pg_isready -U admin -d points"] # УКАЗАТЬ СУЩЕСТВУЮЩУЮ БД
       interval: 5s
       timeout: 3s
       retries: 3

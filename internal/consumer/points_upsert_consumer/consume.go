@@ -1,4 +1,4 @@
-package pointsinfoupsertconsumer
+package pointsupsertconsumer
 
 import (
 	"context"
@@ -10,7 +10,7 @@ import (
 	"github.com/segmentio/kafka-go"
 )
 
-func (c *PointsInfoUpsertConsumer) Consume(ctx context.Context) {
+func (c *PointsUpsertConsumer) Consume(ctx context.Context) {
 	r := kafka.NewReader(kafka.ReaderConfig{
 		Brokers:           c.kafkaBroker,
 		GroupID:           "PointsService_group",
@@ -23,15 +23,15 @@ func (c *PointsInfoUpsertConsumer) Consume(ctx context.Context) {
 	for {
 		msg, err := r.ReadMessage(ctx)
 		if err != nil {
-			slog.Error("PointsInfoUpsertConsumer.consume error", "error", err.Error())
+			slog.Error("PointsUpsertConsumer.consume error", "error", err.Error())
 		}
-		var pointsInfo *models.PointsInfo
-		err = json.Unmarshal(msg.Value, &pointsInfo)
+		var point *models.Point
+		err = json.Unmarshal(msg.Value, &point)
 		if err != nil {
 			slog.Error("parce", "error", err)
 			continue
 		}
-		err = c.pointsInfoProcessor.Handle(ctx, pointsInfo)
+		err = c.pointsProcessor.Handle(ctx, point)
 		if err != nil {
 			slog.Error("Handle", "error", err)
 		}

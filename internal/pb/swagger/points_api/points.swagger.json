@@ -1,12 +1,12 @@
 {
   "swagger": "2.0",
   "info": {
-    "title": "students_api/students.proto",
+    "title": "points_api/points.proto",
     "version": "version not set"
   },
   "tags": [
     {
-      "name": "StudentsService"
+      "name": "PointsService"
     }
   ],
   "consumes": [
@@ -16,14 +16,14 @@
     "application/json"
   ],
   "paths": {
-    "/studentInfo/get-by-ids": {
+    "/points/get-by-ids": {
       "post": {
-        "operationId": "StudentsService_GetStudentInfoByIDs",
+        "operationId": "PointsService_GetPointsByIDs",
         "responses": {
           "200": {
             "description": "A successful response.",
             "schema": {
-              "$ref": "#/definitions/v1GetStudentInfoByIDsResponse"
+              "$ref": "#/definitions/v1GetPointsByIDsResponse"
             }
           },
           "default": {
@@ -39,23 +39,23 @@
             "in": "body",
             "required": true,
             "schema": {
-              "$ref": "#/definitions/v1GetStudentInfoByIDsRequest"
+              "$ref": "#/definitions/v1GetPointsByIDsRequest"
             }
           }
         ],
         "tags": [
-          "StudentsService"
+          "PointsService"
         ]
       }
     },
-    "/studentInfo/upsert": {
+    "/points/upsert": {
       "post": {
-        "operationId": "StudentsService_UpsertStudentInfos",
+        "operationId": "PointsService_UpsertPoints",
         "responses": {
           "200": {
             "description": "A successful response.",
             "schema": {
-              "$ref": "#/definitions/v1GetStudentInfoUpsertResponce"
+              "$ref": "#/definitions/v1GetPointsUpsertResponce"
             }
           },
           "default": {
@@ -71,12 +71,12 @@
             "in": "body",
             "required": true,
             "schema": {
-              "$ref": "#/definitions/v1GetStudentInfoUpsertRequest"
+              "$ref": "#/definitions/v1GetPointsUpsertRequest"
             }
           }
         ],
         "tags": [
-          "StudentsService"
+          "PointsService"
         ]
       }
     }
@@ -89,7 +89,7 @@
           "type": "string"
         }
       },
-      "additionalProperties": {}
+      "additionalProperties": true
     },
     "rpcStatus": {
       "type": "object",
@@ -110,7 +110,7 @@
         }
       }
     },
-    "v1GetStudentInfoByIDsRequest": {
+    "v1GetPointsByIDsRequest": {
       "type": "object",
       "properties": {
         "ids": {
@@ -122,34 +122,34 @@
         }
       }
     },
-    "v1GetStudentInfoByIDsResponse": {
+    "v1GetPointsByIDsResponse": {
       "type": "object",
       "properties": {
-        "studentInfos": {
+        "points": {
           "type": "array",
           "items": {
             "type": "object",
-            "$ref": "#/definitions/v1StudentsInfoModel"
+            "$ref": "#/definitions/v1PointsModel"
           }
         }
       }
     },
-    "v1GetStudentInfoUpsertRequest": {
+    "v1GetPointsUpsertRequest": {
       "type": "object",
       "properties": {
-        "students": {
+        "points": {
           "type": "array",
           "items": {
             "type": "object",
-            "$ref": "#/definitions/v1StudentsUpsertModel"
+            "$ref": "#/definitions/v1PointsUpsertModel"
           }
         }
       }
     },
-    "v1GetStudentInfoUpsertResponce": {
+    "v1GetPointsUpsertResponce": {
       "type": "object"
     },
-    "v1StudentsInfoModel": {
+    "v1PointsModel": {
       "type": "object",
       "properties": {
         "id": {
@@ -159,27 +159,35 @@
         "name": {
           "type": "string"
         },
-        "email": {
+        "type": {
           "type": "string"
         },
-        "age": {
-          "type": "string",
-          "format": "uint64"
+        "lati": {
+          "type": "number",
+          "format": "double"
+        },
+        "long": {
+          "type": "number",
+          "format": "double"
         }
       }
     },
-    "v1StudentsUpsertModel": {
+    "v1PointsUpsertModel": {
       "type": "object",
       "properties": {
         "name": {
           "type": "string"
         },
-        "email": {
+        "type": {
           "type": "string"
         },
-        "age": {
-          "type": "string",
-          "format": "uint64"
+        "lati": {
+          "type": "number",
+          "format": "double"
+        },
+        "long": {
+          "type": "number",
+          "format": "double"
         }
       }
     }

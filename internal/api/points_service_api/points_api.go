@@ -4,22 +4,22 @@ import (
 	"context"
 
 	"github.com/fortaber/Navigation-system/internal/models"
-	"github.com/fortaber/Navigation-system/internal/pb/students_api"
+	"github.com/fortaber/Navigation-system/internal/pb/points_api"
 )
 
-type studentService interface {
-	GetStudentInfoByIDs(ctx context.Context, IDs []uint64) ([]*models.StudentInfo, error)
-	UpsertStudentInfo(ctx context.Context, studentsInfos []*models.StudentInfo) error
+type pointsService interface {
+	GetPointsByIDs(ctx context.Context, IDs []uint64) ([]*models.Point, error)
+	UpsertPoints(ctx context.Context, points []*models.Point) error
 }
 
-// StudentServiceAPI реализует grpc StudentsServiceServer
-type StudentServiceAPI struct {
-	students_api.UnimplementedStudentsServiceServer
-	studentService studentService
+// PointsServiceAPI реализует grpc PointsServiceServer
+type PointsServiceAPI struct {
+	points_api.UnimplementedPointsServiceServer
+	pointsService pointsService
 }
 
-func NewPointsServiceAPI(studentService studentService) *StudentServiceAPI {
-	return &StudentServiceAPI{
-		studentService: studentService,
+func NewPointsServiceAPI(pointsService pointsService) *PointsServiceAPI {
+	return &PointsServiceAPI{
+		pointsService: pointsService,
 	}
 }

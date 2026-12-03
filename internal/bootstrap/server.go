@@ -9,9 +9,9 @@ import (
 	"os"
 
 	server "github.com/fortaber/Navigation-system/internal/api/points_service_api"
-	pointsinfoupsertconsumer "github.com/fortaber/Navigation-system/internal/consumer/points_Info_upsert_consumer"
-
+	pointsupsertconsumer "github.com/fortaber/Navigation-system/internal/consumer/points_upsert_consumer"
 	"github.com/fortaber/Navigation-system/internal/pb/points_api"
+
 	"github.com/go-chi/chi/v5"
 	"github.com/grpc-ecosystem/grpc-gateway/v2/runtime"
 	httpSwagger "github.com/swaggo/http-swagger"
@@ -19,8 +19,8 @@ import (
 	"google.golang.org/grpc/credentials/insecure"
 )
 
-func AppRun(api server.StudentServiceAPI, pointsInfoUpsertConsumer *pointsinfoupsertconsumer.PointInfoUpsertConsumer) {
-	go pointsInfoUpsertConsumer.Consume(context.Background())
+func AppRun(api server.PointsServiceAPI, pointsUpsertConsumer *pointsupsertconsumer.PointsUpsertConsumer) {
+	go pointsUpsertConsumer.Consume(context.Background())
 	go func() {
 		if err := runGRPCServer(api); err != nil {
 			panic(fmt.Errorf("failed to run gRPC server: %v", err))
@@ -32,14 +32,14 @@ func AppRun(api server.StudentServiceAPI, pointsInfoUpsertConsumer *pointsinfoup
 	}
 }
 
-func runGRPCServer(api server.StudentServiceAPI) error {
+func runGRPCServer(api server.PointsServiceAPI) error {
 	lis, err := net.Listen("tcp", ":50051")
 	if err != nil {
 		return err
 	}
 
 	s := grpc.NewServer()
-	students_api.RegisterStudentsServiceServer(s, &api)
+	points_api.RegisterPointsServiceServer(s, &api)
 
 	slog.Info("gRPC-server server listening on :50051")
 	return s.Serve(lis)
@@ -67,7 +67,7 @@ func runGatewayServer() error {
 	mux := runtime.NewServeMux()
 	opts := []grpc.DialOption{grpc.WithTransportCredentials(insecure.NewCredentials())}
 
-	err := students_api.RegisterStudentsServiceHandlerFromEndpoint(ctx, mux, ":50051", opts)
+	err := points_api.RegisterPointsServiceHandlerFromEndpoint(ctx, mux, ":50051", opts)
 	if err != nil {
 		panic(err)
 	}

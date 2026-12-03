@@ -1,0 +1,19 @@
+syntax = "proto3";
+
+package  points.models.v1;
+option go_package = "github.com/fortaber/Navigation-system/internal/pb/models";
+
+message PointsModel {
+    uint64 id     = 1; 
+    string name   = 2;
+    string type   = 3;
+    double lati  = 4;
+    double long  = 5;
+}
+
+message PointsUpsertModel {
+    string name   = 1;
+    string type   = 2;
+    double lati  = 3;
+    double long  = 4;
+}

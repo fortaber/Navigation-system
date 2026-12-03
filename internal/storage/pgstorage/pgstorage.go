@@ -1,5 +1,6 @@
 package pgstorage
 
+// Done
 import (
 	"context"
 	"fmt"
@@ -39,9 +40,10 @@ func (s *PGstorage) initTables() error {
     CREATE TABLE IF NOT EXISTS %v (
         %v SERIAL PRIMARY KEY,
         %v VARCHAR(100) NOT NULL,
-        %v VARCHAR(255) UNIQUE NOT NULL,
-        %v INT
-    )`, tableName, IDСolumnName, NameСolumnName, EmailСolumnName, AgeСolumnName)
+        %v VARCHAR(255) NOT NULL,
+        %v FLOAT(64) NOT NULL,
+		%v FLOAT(64) NOT NULL
+    )`, tableName, IDСolumnName, NameСolumnName, TypeСolumnName, LatitudeСolumnName, LongtudeСolumnName)
 	_, err := s.db.Exec(context.Background(), sql)
 	if err != nil {
 		return errors.Wrap(err, "initition tables")

@@ -1,0 +1,36 @@
+syntax = "proto3";
+package points.service.v1;
+option go_package = "github.com/fortaber/Navigation-system/internal/pb/points_api";
+import "models/point_model.proto";
+import "google/api/annotations.proto";
+
+service PointsService {
+   rpc GetPointsByIDs (GetPointsByIDsRequest) returns (GetPointsByIDsResponse) {
+        option (google.api.http) = {
+            post: "/points/get-by-ids"
+            body: "*"
+        };
+    }
+
+    rpc UpsertPoints (GetPointsUpsertRequest) returns (GetPointsUpsertResponce) {
+        option (google.api.http) = {
+            post: "/points/upsert"
+            body: "*"
+        };
+    }
+ }
+
+message GetPointsByIDsRequest {
+    repeated uint64 ids = 1;
+}
+
+message GetPointsByIDsResponse {
+    repeated points.models.v1.PointsModel points = 1;
+}
+
+message GetPointsUpsertRequest {
+    repeated points.models.v1.PointsUpsertModel points = 1;
+}
+
+message GetPointsUpsertResponce {
+}

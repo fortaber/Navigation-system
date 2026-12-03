@@ -6,27 +6,28 @@ import (
 
 	"github.com/fortaber/Navigation-system/internal/models"
 	proto_models "github.com/fortaber/Navigation-system/internal/pb/models"
-	"github.com/fortaber/Navigation-system/internal/pb/students_api"
+	"github.com/fortaber/Navigation-system/internal/pb/points_api"
 	"github.com/samber/lo"
 )
 
-func (s *StudentServiceAPI) GetStudentInfoByIDs(ctx context.Context, req *students_api.GetStudentInfoByIDsRequest) (*students_api.GetStudentInfoByIDsResponse, error) {
+func (s *PointsServiceAPI) GetPointsByIDs(ctx context.Context, req *points_api.GetPointsByIDsRequest) (*points_api.GetPointsByIDsResponse, error) {
 	log.Printf("Received request with IDs: %v", req.Ids)
 
-	responce, err := s.studentService.GetStudentInfoByIDs(ctx, req.Ids)
+	responce, err := s.pointsService.GetPointsByIDs(ctx, req.Ids)
 	if err != nil {
-		return &students_api.GetStudentInfoByIDsResponse{}, err
+		return &points_api.GetPointsByIDsResponse{}, err
 	}
-	return &students_api.GetStudentInfoByIDsResponse{StudentInfos: mapStudentInfoByResponce(responce)}, nil
+	return &points_api.GetPointsByIDsResponse{Points: mapPointsByResponce(responce)}, nil
 }
 
-func mapStudentInfoByResponce(studentInfo []*models.StudentInfo) []*proto_models.StudentsInfoModel {
-	return lo.Map(studentInfo, func(s *models.StudentInfo, _ int) *proto_models.StudentsInfoModel {
-		return &proto_models.StudentsInfoModel{
-			Id:    s.ID,
-			Name:  s.Name,
-			Email: s.Email,
-			Age:   s.Age,
+func mapPointsByResponce(studentInfo []*models.Point) []*proto_models.PointsModel {
+	return lo.Map(studentInfo, func(s *models.Point, _ int) *proto_models.PointsModel {
+		return &proto_models.PointsModel{
+			Id:   s.ID,
+			Name: s.Name,
+			Type: s.Type,
+			Lati: s.Lati,
+			Long: s.Long,
 		}
 	})
 }

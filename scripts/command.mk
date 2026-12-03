@@ -1,14 +1,14 @@
 .PHONY: generate-api
 generate-api:
-	@./scripts/generate.sh
+	@"./scripts/generate.sh"
 
 .PHONY: up
 up:
-	podman-compose up -d
+	docker compose up -d
 
 .PHONY: down
 down:
-	podman-compose down
+	docker compose down
 
 .PHONY: cov
 cov:

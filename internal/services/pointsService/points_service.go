@@ -11,8 +11,8 @@ type PointsService struct {
 }
 
 type PointsStorage interface {
-	// GetPointsInfoByIDs(ctx context.Context, IDs []uint64) ([]*models.PointInfo, error)
-	UpsertPointInfo(ctx context.Context, pointInfos []*models.PointInfo) error
+	GetPointsByIDs(ctx context.Context, IDs []uint64) ([]*models.Point, error)
+	UpsertPoints(ctx context.Context, pointInfos []*models.Point) error
 }
 
 func NewPointsService(ctx context.Context, storage PointsStorage) *PointsService {
@@ -21,7 +21,13 @@ func NewPointsService(ctx context.Context, storage PointsStorage) *PointsService
 	}
 }
 
-func (s *PointsService) UpsertPointInfo(ctx context.Context, pointInfos []*models.PointInfo) error {
-	return s.PointsStorage.UpsertPointInfo(ctx, pointInfos)
+func (s *PointsService) UpsertPoints(ctx context.Context, points []*models.Point) error {
+	if err := s.validateInfo(points); err != nil {
+		return err
+	}
+	return s.PointsStorage.UpsertPoints(ctx, points)
 }
 
+func (s *PointsService) GetPointsByIDs(ctx context.Context, IDs []uint64) ([]*models.Point, error) {
+	return s.PointsStorage.GetPointsByIDs(ctx, IDs)
+}

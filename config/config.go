@@ -8,9 +8,8 @@ import (
 )
 
 type Config struct {
-	Database               DatabaseConfig         `yaml:"database"`
-	Kafka                  KafkaConfig            `yaml:"kafka"`
-	StudentServiceSettings StudentServiceSettings `yaml:"StudentServiceSettings"`
+	Database DatabaseConfig `yaml:"database"`
+	Kafka    KafkaConfig    `yaml:"kafka"`
 }
 
 type DatabaseConfig struct {
@@ -23,15 +22,10 @@ type DatabaseConfig struct {
 }
 
 type KafkaConfig struct {
-	Host                       string `yaml:"host"`
-	Port                       int    `yaml:"port"`
-	StudentInfoUpsertTopicName string `yaml:"student_info_upsert_topic_name"`
-	StudentInfoEventTopicName  string `yaml:"student_info_event_topic_name"`
-}
-
-type StudentServiceSettings struct {
-	MinNameLen int `yaml:"minNameLen"`
-	MaxNameLen int `yaml:"maxNameLen"`
+	Host                  string `yaml:"host"`
+	Port                  int    `yaml:"port"`
+	PointsUpsertTopicName string `yaml:"points_upsert_topic_name"`
+	PointsEventTopicName  string `yaml:"points_event_topic_name"`
 }
 
 func LoadConfig(filename string) (*Config, error) {
