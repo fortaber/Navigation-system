@@ -9,12 +9,12 @@ import (
 	"github.com/samber/lo"
 )
 
-func (s *PointsServiceAPI) UpsertPoints(ctx context.Context, req *points_api.GetPointsUpsertRequest) (*points_api.GetPointsUpsertResponce, error) {
+func (s *PointsServiceAPI) UpsertPoints(ctx context.Context, req *points_api.PointsUpsertRequest) (*points_api.PointsUpsertResponse, error) {
 	err := s.pointsService.UpsertPoints(ctx, mapPoints(req.Points))
 	if err != nil {
-		return &points_api.GetPointsUpsertResponce{}, err
+		return &points_api.PointsUpsertResponse{}, err
 	}
-	return &points_api.GetPointsUpsertResponce{}, nil
+	return &points_api.PointsUpsertResponse{}, nil
 }
 
 func mapPoints(points []*proto_models.PointsUpsertModel) []*models.Point {

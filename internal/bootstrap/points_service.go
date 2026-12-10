@@ -9,6 +9,5 @@ import (
 )
 
 func InitPointsService(storage *pgstorage.PGstorage, cfg *config.Config) *pointsService.PointsService {
-
 	return pointsService.NewPointsService(context.Background(), storage)
 }

@@ -2,10 +2,14 @@ package pointsprocessor
 
 import (
 	"context"
-
-	"github.com/fortaber/Navigation-system/internal/models"
 )
 
-func (p *PointsProcessor) Handle(ctx context.Context, point *models.Point) error {
-	return p.pointsService.UpsertPoints(ctx, []*models.Point{point})
+func (p *PointsProcessor) Handle(ctx context.Context, ID uint64) error {
+	// отправить результат назад в kafka
+	pointWithRoads, err := p.pointsService.GetPointWithRoadsByID(ctx, ID)
+	if err != nil {
+		return err
+	}
+	err = p.pointswithroadsproducer.Produce(ctx, pointWithRoads)
+	return err
 }

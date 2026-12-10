@@ -48,14 +48,14 @@
         ]
       }
     },
-    "/points/upsert": {
+    "/points/get-with-roads-by-id": {
       "post": {
-        "operationId": "PointsService_UpsertPoints",
+        "operationId": "PointsService_GetPointWithRoadsByID",
         "responses": {
           "200": {
             "description": "A successful response.",
             "schema": {
-              "$ref": "#/definitions/v1GetPointsUpsertResponce"
+              "$ref": "#/definitions/v1GetPointWithRoadsByIDResponse"
             }
           },
           "default": {
@@ -71,7 +71,71 @@
             "in": "body",
             "required": true,
             "schema": {
-              "$ref": "#/definitions/v1GetPointsUpsertRequest"
+              "$ref": "#/definitions/v1GetPointWithRoadsByIDRequest"
+            }
+          }
+        ],
+        "tags": [
+          "PointsService"
+        ]
+      }
+    },
+    "/points/upsert": {
+      "post": {
+        "operationId": "PointsService_UpsertPoints",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/v1PointsUpsertResponse"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/rpcStatus"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "body",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/v1PointsUpsertRequest"
+            }
+          }
+        ],
+        "tags": [
+          "PointsService"
+        ]
+      }
+    },
+    "/roads/upsert": {
+      "post": {
+        "operationId": "PointsService_UpsertRoads",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/v1RoadsUpsertResponse"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/rpcStatus"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "body",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/v1RoadsUpsertRequest"
             }
           }
         ],
@@ -110,6 +174,23 @@
         }
       }
     },
+    "v1GetPointWithRoadsByIDRequest": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "format": "uint64"
+        }
+      }
+    },
+    "v1GetPointWithRoadsByIDResponse": {
+      "type": "object",
+      "properties": {
+        "pointWithRoads": {
+          "$ref": "#/definitions/v1PointWithRoadsModel"
+        }
+      }
+    },
     "v1GetPointsByIDsRequest": {
       "type": "object",
       "properties": {
@@ -134,20 +215,35 @@
         }
       }
     },
-    "v1GetPointsUpsertRequest": {
+    "v1PointWithRoadsModel": {
       "type": "object",
       "properties": {
-        "points": {
+        "id": {
+          "type": "string",
+          "format": "uint64"
+        },
+        "name": {
+          "type": "string"
+        },
+        "type": {
+          "type": "string"
+        },
+        "lati": {
+          "type": "number",
+          "format": "double"
+        },
+        "long": {
+          "type": "number",
+          "format": "double"
+        },
+        "connectedRoads": {
           "type": "array",
           "items": {
             "type": "object",
-            "$ref": "#/definitions/v1PointsUpsertModel"
+            "$ref": "#/definitions/v1RoadModel"
           }
         }
       }
-    },
-    "v1GetPointsUpsertResponce": {
-      "type": "object"
     },
     "v1PointsModel": {
       "type": "object",
@@ -190,6 +286,53 @@
           "format": "double"
         }
       }
+    },
+    "v1PointsUpsertRequest": {
+      "type": "object",
+      "properties": {
+        "points": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "$ref": "#/definitions/v1PointsUpsertModel"
+          }
+        }
+      }
+    },
+    "v1PointsUpsertResponse": {
+      "type": "object"
+    },
+    "v1RoadModel": {
+      "type": "object",
+      "properties": {
+        "length": {
+          "type": "number",
+          "format": "double"
+        },
+        "startPoint": {
+          "type": "string",
+          "format": "uint64"
+        },
+        "endPoint": {
+          "type": "string",
+          "format": "uint64"
+        }
+      }
+    },
+    "v1RoadsUpsertRequest": {
+      "type": "object",
+      "properties": {
+        "roads": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "$ref": "#/definitions/v1RoadModel"
+          }
+        }
+      }
+    },
+    "v1RoadsUpsertResponse": {
+      "type": "object"
     }
   }
 }

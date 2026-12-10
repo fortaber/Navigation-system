@@ -1,6 +1,6 @@
 .PHONY: generate-api
 generate-api:
-	@"./scripts/generate.sh"
+	@bash ./scripts/generate.sh
 
 .PHONY: up
 up:

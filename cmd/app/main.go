@@ -17,9 +17,10 @@ func main() {
 
 	storage := bootstrap.InitPGStorage(cfg)
 	pointsService := bootstrap.InitPointsService(storage, cfg)
-	pointsProcessor := bootstrap.InitPointsProcessor(pointsService)
-	studentsinfoupsertconsumer := bootstrap.InitPointsUpsertConsumer(cfg, pointsProcessor)
-	studentsApi := bootstrap.InitPointsServiceAPI(pointsService)
+	pointswithroadsproducer := bootstrap.InitPointsWithRoadsProducer(cfg)
+	pointsProcessor := bootstrap.InitPointsProcessor(pointsService, pointswithroadsproducer)
+	pointwithroadsconsumer := bootstrap.InitPointsWithRoadsConsumer(cfg, pointsProcessor)
+	pointsApi := bootstrap.InitPointsServiceAPI(pointsService)
 
-	bootstrap.AppRun(*studentsApi, studentsinfoupsertconsumer)
+	bootstrap.AppRun(*pointsApi, pointwithroadsconsumer)
 }

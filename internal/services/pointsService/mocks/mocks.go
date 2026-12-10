@@ -47,6 +47,74 @@ func (_m *PointsStorage) EXPECT() *PointsStorage_Expecter {
 	return &PointsStorage_Expecter{mock: &_m.Mock}
 }
 
+// GetPointWithRoadsByID provides a mock function for the type PointsStorage
+func (_mock *PointsStorage) GetPointWithRoadsByID(ctx context.Context, ID uint64) (*models.PointWithRoads, error) {
+	ret := _mock.Called(ctx, ID)
+
+	if len(ret) == 0 {
+		panic("no return value specified for GetPointWithRoadsByID")
+	}
+
+	var r0 *models.PointWithRoads
+	var r1 error
+	if returnFunc, ok := ret.Get(0).(func(context.Context, uint64) (*models.PointWithRoads, error)); ok {
+		return returnFunc(ctx, ID)
+	}
+	if returnFunc, ok := ret.Get(0).(func(context.Context, uint64) *models.PointWithRoads); ok {
+		r0 = returnFunc(ctx, ID)
+	} else {
+		if ret.Get(0) != nil {
+			r0 = ret.Get(0).(*models.PointWithRoads)
+		}
+	}
+	if returnFunc, ok := ret.Get(1).(func(context.Context, uint64) error); ok {
+		r1 = returnFunc(ctx, ID)
+	} else {
+		r1 = ret.Error(1)
+	}
+	return r0, r1
+}
+
+// PointsStorage_GetPointWithRoadsByID_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'GetPointWithRoadsByID'
+type PointsStorage_GetPointWithRoadsByID_Call struct {
+	*mock.Call
+}
+
+// GetPointWithRoadsByID is a helper method to define mock.On call
+//   - ctx context.Context
+//   - ID uint64
+func (_e *PointsStorage_Expecter) GetPointWithRoadsByID(ctx any, ID any) *PointsStorage_GetPointWithRoadsByID_Call {
+	return &PointsStorage_GetPointWithRoadsByID_Call{Call: _e.mock.On("GetPointWithRoadsByID", ctx, ID)}
+}
+
+func (_c *PointsStorage_GetPointWithRoadsByID_Call) Run(run func(ctx context.Context, ID uint64)) *PointsStorage_GetPointWithRoadsByID_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		var arg0 context.Context
+		if args[0] != nil {
+			arg0 = args[0].(context.Context)
+		}
+		var arg1 uint64
+		if args[1] != nil {
+			arg1 = args[1].(uint64)
+		}
+		run(
+			arg0,
+			arg1,
+		)
+	})
+	return _c
+}
+
+func (_c *PointsStorage_GetPointWithRoadsByID_Call) Return(pointWithRoads *models.PointWithRoads, err error) *PointsStorage_GetPointWithRoadsByID_Call {
+	_c.Call.Return(pointWithRoads, err)
+	return _c
+}
+
+func (_c *PointsStorage_GetPointWithRoadsByID_Call) RunAndReturn(run func(ctx context.Context, ID uint64) (*models.PointWithRoads, error)) *PointsStorage_GetPointWithRoadsByID_Call {
+	_c.Call.Return(run)
+	return _c
+}
+
 // GetPointsByIDs provides a mock function for the type PointsStorage
 func (_mock *PointsStorage) GetPointsByIDs(ctx context.Context, IDs []uint64) ([]*models.Point, error) {
 	ret := _mock.Called(ctx, IDs)
@@ -168,6 +236,63 @@ func (_c *PointsStorage_UpsertPoints_Call) Return(err error) *PointsStorage_Upse
 }
 
 func (_c *PointsStorage_UpsertPoints_Call) RunAndReturn(run func(ctx context.Context, pointInfos []*models.Point) error) *PointsStorage_UpsertPoints_Call {
+	_c.Call.Return(run)
+	return _c
+}
+
+// UpsertRoads provides a mock function for the type PointsStorage
+func (_mock *PointsStorage) UpsertRoads(ctx context.Context, roads []*models.Road) error {
+	ret := _mock.Called(ctx, roads)
+
+	if len(ret) == 0 {
+		panic("no return value specified for UpsertRoads")
+	}
+
+	var r0 error
+	if returnFunc, ok := ret.Get(0).(func(context.Context, []*models.Road) error); ok {
+		r0 = returnFunc(ctx, roads)
+	} else {
+		r0 = ret.Error(0)
+	}
+	return r0
+}
+
+// PointsStorage_UpsertRoads_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'UpsertRoads'
+type PointsStorage_UpsertRoads_Call struct {
+	*mock.Call
+}
+
+// UpsertRoads is a helper method to define mock.On call
+//   - ctx context.Context
+//   - roads []*models.Road
+func (_e *PointsStorage_Expecter) UpsertRoads(ctx any, roads any) *PointsStorage_UpsertRoads_Call {
+	return &PointsStorage_UpsertRoads_Call{Call: _e.mock.On("UpsertRoads", ctx, roads)}
+}
+
+func (_c *PointsStorage_UpsertRoads_Call) Run(run func(ctx context.Context, roads []*models.Road)) *PointsStorage_UpsertRoads_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		var arg0 context.Context
+		if args[0] != nil {
+			arg0 = args[0].(context.Context)
+		}
+		var arg1 []*models.Road
+		if args[1] != nil {
+			arg1 = args[1].([]*models.Road)
+		}
+		run(
+			arg0,
+			arg1,
+		)
+	})
+	return _c
+}
+
+func (_c *PointsStorage_UpsertRoads_Call) Return(err error) *PointsStorage_UpsertRoads_Call {
+	_c.Call.Return(err)
+	return _c
+}
+
+func (_c *PointsStorage_UpsertRoads_Call) RunAndReturn(run func(ctx context.Context, roads []*models.Road) error) *PointsStorage_UpsertRoads_Call {
 	_c.Call.Return(run)
 	return _c
 }

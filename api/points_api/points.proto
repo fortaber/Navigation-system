@@ -12,13 +12,27 @@ service PointsService {
         };
     }
 
-    rpc UpsertPoints (GetPointsUpsertRequest) returns (GetPointsUpsertResponce) {
+    rpc UpsertPoints (PointsUpsertRequest) returns (PointsUpsertResponse) {
         option (google.api.http) = {
             post: "/points/upsert"
             body: "*"
         };
     }
- }
+
+    rpc GetPointWithRoadsByID(GetPointWithRoadsByIDRequest) returns (GetPointWithRoadsByIDResponse) {
+        option (google.api.http) = {
+            post: "/points/get-with-roads-by-id"
+            body: "*"
+        };
+    }
+
+    rpc UpsertRoads(RoadsUpsertRequest) returns (RoadsUpsertResponse) {
+        option (google.api.http) = {
+            post: "/roads/upsert"
+            body: "*"
+        };
+    }
+};
 
 message GetPointsByIDsRequest {
     repeated uint64 ids = 1;
@@ -28,9 +42,22 @@ message GetPointsByIDsResponse {
     repeated points.models.v1.PointsModel points = 1;
 }
 
-message GetPointsUpsertRequest {
+message PointsUpsertRequest {
     repeated points.models.v1.PointsUpsertModel points = 1;
 }
 
-message GetPointsUpsertResponce {
+message PointsUpsertResponse {}
+
+message GetPointWithRoadsByIDRequest {
+    uint64 id = 1;
 }
+
+message GetPointWithRoadsByIDResponse{
+    points.models.v1.PointWithRoadsModel point_with_roads = 1;
+}
+
+message RoadsUpsertRequest {
+    repeated points.models.v1.RoadModel roads = 1;
+}
+
+message RoadsUpsertResponse {}

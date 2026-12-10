@@ -111,27 +111,27 @@ func (x *GetPointsByIDsResponse) GetPoints() []*models.PointsModel {
 	return nil
 }
 
-type GetPointsUpsertRequest struct {
+type PointsUpsertRequest struct {
 	state         protoimpl.MessageState      `protogen:"open.v1"`
 	Points        []*models.PointsUpsertModel `protobuf:"bytes,1,rep,name=points,proto3" json:"points,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
-func (x *GetPointsUpsertRequest) Reset() {
-	*x = GetPointsUpsertRequest{}
+func (x *PointsUpsertRequest) Reset() {
+	*x = PointsUpsertRequest{}
 	mi := &file_points_api_points_proto_msgTypes[2]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
 
-func (x *GetPointsUpsertRequest) String() string {
+func (x *PointsUpsertRequest) String() string {
 	return protoimpl.X.MessageStringOf(x)
 }
 
-func (*GetPointsUpsertRequest) ProtoMessage() {}
+func (*PointsUpsertRequest) ProtoMessage() {}
 
-func (x *GetPointsUpsertRequest) ProtoReflect() protoreflect.Message {
+func (x *PointsUpsertRequest) ProtoReflect() protoreflect.Message {
 	mi := &file_points_api_points_proto_msgTypes[2]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
@@ -143,38 +143,38 @@ func (x *GetPointsUpsertRequest) ProtoReflect() protoreflect.Message {
 	return mi.MessageOf(x)
 }
 
-// Deprecated: Use GetPointsUpsertRequest.ProtoReflect.Descriptor instead.
-func (*GetPointsUpsertRequest) Descriptor() ([]byte, []int) {
+// Deprecated: Use PointsUpsertRequest.ProtoReflect.Descriptor instead.
+func (*PointsUpsertRequest) Descriptor() ([]byte, []int) {
 	return file_points_api_points_proto_rawDescGZIP(), []int{2}
 }
 
-func (x *GetPointsUpsertRequest) GetPoints() []*models.PointsUpsertModel {
+func (x *PointsUpsertRequest) GetPoints() []*models.PointsUpsertModel {
 	if x != nil {
 		return x.Points
 	}
 	return nil
 }
 
-type GetPointsUpsertResponce struct {
+type PointsUpsertResponse struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
-func (x *GetPointsUpsertResponce) Reset() {
-	*x = GetPointsUpsertResponce{}
+func (x *PointsUpsertResponse) Reset() {
+	*x = PointsUpsertResponse{}
 	mi := &file_points_api_points_proto_msgTypes[3]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
 
-func (x *GetPointsUpsertResponce) String() string {
+func (x *PointsUpsertResponse) String() string {
 	return protoimpl.X.MessageStringOf(x)
 }
 
-func (*GetPointsUpsertResponce) ProtoMessage() {}
+func (*PointsUpsertResponse) ProtoMessage() {}
 
-func (x *GetPointsUpsertResponce) ProtoReflect() protoreflect.Message {
+func (x *PointsUpsertResponse) ProtoReflect() protoreflect.Message {
 	mi := &file_points_api_points_proto_msgTypes[3]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
@@ -186,9 +186,177 @@ func (x *GetPointsUpsertResponce) ProtoReflect() protoreflect.Message {
 	return mi.MessageOf(x)
 }
 
-// Deprecated: Use GetPointsUpsertResponce.ProtoReflect.Descriptor instead.
-func (*GetPointsUpsertResponce) Descriptor() ([]byte, []int) {
+// Deprecated: Use PointsUpsertResponse.ProtoReflect.Descriptor instead.
+func (*PointsUpsertResponse) Descriptor() ([]byte, []int) {
 	return file_points_api_points_proto_rawDescGZIP(), []int{3}
+}
+
+type GetPointWithRoadsByIDRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Id            uint64                 `protobuf:"varint,1,opt,name=id,proto3" json:"id,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *GetPointWithRoadsByIDRequest) Reset() {
+	*x = GetPointWithRoadsByIDRequest{}
+	mi := &file_points_api_points_proto_msgTypes[4]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GetPointWithRoadsByIDRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GetPointWithRoadsByIDRequest) ProtoMessage() {}
+
+func (x *GetPointWithRoadsByIDRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_points_api_points_proto_msgTypes[4]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GetPointWithRoadsByIDRequest.ProtoReflect.Descriptor instead.
+func (*GetPointWithRoadsByIDRequest) Descriptor() ([]byte, []int) {
+	return file_points_api_points_proto_rawDescGZIP(), []int{4}
+}
+
+func (x *GetPointWithRoadsByIDRequest) GetId() uint64 {
+	if x != nil {
+		return x.Id
+	}
+	return 0
+}
+
+type GetPointWithRoadsByIDResponse struct {
+	state          protoimpl.MessageState      `protogen:"open.v1"`
+	PointWithRoads *models.PointWithRoadsModel `protobuf:"bytes,1,opt,name=point_with_roads,json=pointWithRoads,proto3" json:"point_with_roads,omitempty"`
+	unknownFields  protoimpl.UnknownFields
+	sizeCache      protoimpl.SizeCache
+}
+
+func (x *GetPointWithRoadsByIDResponse) Reset() {
+	*x = GetPointWithRoadsByIDResponse{}
+	mi := &file_points_api_points_proto_msgTypes[5]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GetPointWithRoadsByIDResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GetPointWithRoadsByIDResponse) ProtoMessage() {}
+
+func (x *GetPointWithRoadsByIDResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_points_api_points_proto_msgTypes[5]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GetPointWithRoadsByIDResponse.ProtoReflect.Descriptor instead.
+func (*GetPointWithRoadsByIDResponse) Descriptor() ([]byte, []int) {
+	return file_points_api_points_proto_rawDescGZIP(), []int{5}
+}
+
+func (x *GetPointWithRoadsByIDResponse) GetPointWithRoads() *models.PointWithRoadsModel {
+	if x != nil {
+		return x.PointWithRoads
+	}
+	return nil
+}
+
+type RoadsUpsertRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Roads         []*models.RoadModel    `protobuf:"bytes,1,rep,name=roads,proto3" json:"roads,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *RoadsUpsertRequest) Reset() {
+	*x = RoadsUpsertRequest{}
+	mi := &file_points_api_points_proto_msgTypes[6]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *RoadsUpsertRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*RoadsUpsertRequest) ProtoMessage() {}
+
+func (x *RoadsUpsertRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_points_api_points_proto_msgTypes[6]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use RoadsUpsertRequest.ProtoReflect.Descriptor instead.
+func (*RoadsUpsertRequest) Descriptor() ([]byte, []int) {
+	return file_points_api_points_proto_rawDescGZIP(), []int{6}
+}
+
+func (x *RoadsUpsertRequest) GetRoads() []*models.RoadModel {
+	if x != nil {
+		return x.Roads
+	}
+	return nil
+}
+
+type RoadsUpsertResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *RoadsUpsertResponse) Reset() {
+	*x = RoadsUpsertResponse{}
+	mi := &file_points_api_points_proto_msgTypes[7]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *RoadsUpsertResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*RoadsUpsertResponse) ProtoMessage() {}
+
+func (x *RoadsUpsertResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_points_api_points_proto_msgTypes[7]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use RoadsUpsertResponse.ProtoReflect.Descriptor instead.
+func (*RoadsUpsertResponse) Descriptor() ([]byte, []int) {
+	return file_points_api_points_proto_rawDescGZIP(), []int{7}
 }
 
 var File_points_api_points_proto protoreflect.FileDescriptor
@@ -199,13 +367,22 @@ const file_points_api_points_proto_rawDesc = "" +
 	"\x15GetPointsByIDsRequest\x12\x10\n" +
 	"\x03ids\x18\x01 \x03(\x04R\x03ids\"O\n" +
 	"\x16GetPointsByIDsResponse\x125\n" +
-	"\x06points\x18\x01 \x03(\v2\x1d.points.models.v1.PointsModelR\x06points\"U\n" +
-	"\x16GetPointsUpsertRequest\x12;\n" +
-	"\x06points\x18\x01 \x03(\v2#.points.models.v1.PointsUpsertModelR\x06points\"\x19\n" +
-	"\x17GetPointsUpsertResponce2\x99\x02\n" +
+	"\x06points\x18\x01 \x03(\v2\x1d.points.models.v1.PointsModelR\x06points\"R\n" +
+	"\x13PointsUpsertRequest\x12;\n" +
+	"\x06points\x18\x01 \x03(\v2#.points.models.v1.PointsUpsertModelR\x06points\"\x16\n" +
+	"\x14PointsUpsertResponse\".\n" +
+	"\x1cGetPointWithRoadsByIDRequest\x12\x0e\n" +
+	"\x02id\x18\x01 \x01(\x04R\x02id\"p\n" +
+	"\x1dGetPointWithRoadsByIDResponse\x12O\n" +
+	"\x10point_with_roads\x18\x01 \x01(\v2%.points.models.v1.PointWithRoadsModelR\x0epointWithRoads\"G\n" +
+	"\x12RoadsUpsertRequest\x121\n" +
+	"\x05roads\x18\x01 \x03(\v2\x1b.points.models.v1.RoadModelR\x05roads\"\x15\n" +
+	"\x13RoadsUpsertResponse2\xb0\x04\n" +
 	"\rPointsService\x12\x84\x01\n" +
-	"\x0eGetPointsByIDs\x12(.points.service.v1.GetPointsByIDsRequest\x1a).points.service.v1.GetPointsByIDsResponse\"\x1d\x82\xd3\xe4\x93\x02\x17:\x01*\"\x12/points/get-by-ids\x12\x80\x01\n" +
-	"\fUpsertPoints\x12).points.service.v1.GetPointsUpsertRequest\x1a*.points.service.v1.GetPointsUpsertResponce\"\x19\x82\xd3\xe4\x93\x02\x13:\x01*\"\x0e/points/upsertB>Z<github.com/fortaber/Navigation-system/internal/pb/points_apib\x06proto3"
+	"\x0eGetPointsByIDs\x12(.points.service.v1.GetPointsByIDsRequest\x1a).points.service.v1.GetPointsByIDsResponse\"\x1d\x82\xd3\xe4\x93\x02\x17:\x01*\"\x12/points/get-by-ids\x12z\n" +
+	"\fUpsertPoints\x12&.points.service.v1.PointsUpsertRequest\x1a'.points.service.v1.PointsUpsertResponse\"\x19\x82\xd3\xe4\x93\x02\x13:\x01*\"\x0e/points/upsert\x12\xa3\x01\n" +
+	"\x15GetPointWithRoadsByID\x12/.points.service.v1.GetPointWithRoadsByIDRequest\x1a0.points.service.v1.GetPointWithRoadsByIDResponse\"'\x82\xd3\xe4\x93\x02!:\x01*\"\x1c/points/get-with-roads-by-id\x12v\n" +
+	"\vUpsertRoads\x12%.points.service.v1.RoadsUpsertRequest\x1a&.points.service.v1.RoadsUpsertResponse\"\x18\x82\xd3\xe4\x93\x02\x12:\x01*\"\r/roads/upsertB>Z<github.com/fortaber/Navigation-system/internal/pb/points_apib\x06proto3"
 
 var (
 	file_points_api_points_proto_rawDescOnce sync.Once
@@ -219,27 +396,39 @@ func file_points_api_points_proto_rawDescGZIP() []byte {
 	return file_points_api_points_proto_rawDescData
 }
 
-var file_points_api_points_proto_msgTypes = make([]protoimpl.MessageInfo, 4)
+var file_points_api_points_proto_msgTypes = make([]protoimpl.MessageInfo, 8)
 var file_points_api_points_proto_goTypes = []any{
-	(*GetPointsByIDsRequest)(nil),    // 0: points.service.v1.GetPointsByIDsRequest
-	(*GetPointsByIDsResponse)(nil),   // 1: points.service.v1.GetPointsByIDsResponse
-	(*GetPointsUpsertRequest)(nil),   // 2: points.service.v1.GetPointsUpsertRequest
-	(*GetPointsUpsertResponce)(nil),  // 3: points.service.v1.GetPointsUpsertResponce
-	(*models.PointsModel)(nil),       // 4: points.models.v1.PointsModel
-	(*models.PointsUpsertModel)(nil), // 5: points.models.v1.PointsUpsertModel
+	(*GetPointsByIDsRequest)(nil),         // 0: points.service.v1.GetPointsByIDsRequest
+	(*GetPointsByIDsResponse)(nil),        // 1: points.service.v1.GetPointsByIDsResponse
+	(*PointsUpsertRequest)(nil),           // 2: points.service.v1.PointsUpsertRequest
+	(*PointsUpsertResponse)(nil),          // 3: points.service.v1.PointsUpsertResponse
+	(*GetPointWithRoadsByIDRequest)(nil),  // 4: points.service.v1.GetPointWithRoadsByIDRequest
+	(*GetPointWithRoadsByIDResponse)(nil), // 5: points.service.v1.GetPointWithRoadsByIDResponse
+	(*RoadsUpsertRequest)(nil),            // 6: points.service.v1.RoadsUpsertRequest
+	(*RoadsUpsertResponse)(nil),           // 7: points.service.v1.RoadsUpsertResponse
+	(*models.PointsModel)(nil),            // 8: points.models.v1.PointsModel
+	(*models.PointsUpsertModel)(nil),      // 9: points.models.v1.PointsUpsertModel
+	(*models.PointWithRoadsModel)(nil),    // 10: points.models.v1.PointWithRoadsModel
+	(*models.RoadModel)(nil),              // 11: points.models.v1.RoadModel
 }
 var file_points_api_points_proto_depIdxs = []int32{
-	4, // 0: points.service.v1.GetPointsByIDsResponse.points:type_name -> points.models.v1.PointsModel
-	5, // 1: points.service.v1.GetPointsUpsertRequest.points:type_name -> points.models.v1.PointsUpsertModel
-	0, // 2: points.service.v1.PointsService.GetPointsByIDs:input_type -> points.service.v1.GetPointsByIDsRequest
-	2, // 3: points.service.v1.PointsService.UpsertPoints:input_type -> points.service.v1.GetPointsUpsertRequest
-	1, // 4: points.service.v1.PointsService.GetPointsByIDs:output_type -> points.service.v1.GetPointsByIDsResponse
-	3, // 5: points.service.v1.PointsService.UpsertPoints:output_type -> points.service.v1.GetPointsUpsertResponce
-	4, // [4:6] is the sub-list for method output_type
-	2, // [2:4] is the sub-list for method input_type
-	2, // [2:2] is the sub-list for extension type_name
-	2, // [2:2] is the sub-list for extension extendee
-	0, // [0:2] is the sub-list for field type_name
+	8,  // 0: points.service.v1.GetPointsByIDsResponse.points:type_name -> points.models.v1.PointsModel
+	9,  // 1: points.service.v1.PointsUpsertRequest.points:type_name -> points.models.v1.PointsUpsertModel
+	10, // 2: points.service.v1.GetPointWithRoadsByIDResponse.point_with_roads:type_name -> points.models.v1.PointWithRoadsModel
+	11, // 3: points.service.v1.RoadsUpsertRequest.roads:type_name -> points.models.v1.RoadModel
+	0,  // 4: points.service.v1.PointsService.GetPointsByIDs:input_type -> points.service.v1.GetPointsByIDsRequest
+	2,  // 5: points.service.v1.PointsService.UpsertPoints:input_type -> points.service.v1.PointsUpsertRequest
+	4,  // 6: points.service.v1.PointsService.GetPointWithRoadsByID:input_type -> points.service.v1.GetPointWithRoadsByIDRequest
+	6,  // 7: points.service.v1.PointsService.UpsertRoads:input_type -> points.service.v1.RoadsUpsertRequest
+	1,  // 8: points.service.v1.PointsService.GetPointsByIDs:output_type -> points.service.v1.GetPointsByIDsResponse
+	3,  // 9: points.service.v1.PointsService.UpsertPoints:output_type -> points.service.v1.PointsUpsertResponse
+	5,  // 10: points.service.v1.PointsService.GetPointWithRoadsByID:output_type -> points.service.v1.GetPointWithRoadsByIDResponse
+	7,  // 11: points.service.v1.PointsService.UpsertRoads:output_type -> points.service.v1.RoadsUpsertResponse
+	8,  // [8:12] is the sub-list for method output_type
+	4,  // [4:8] is the sub-list for method input_type
+	4,  // [4:4] is the sub-list for extension type_name
+	4,  // [4:4] is the sub-list for extension extendee
+	0,  // [0:4] is the sub-list for field type_name
 }
 
 func init() { file_points_api_points_proto_init() }
@@ -253,7 +442,7 @@ func file_points_api_points_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_points_api_points_proto_rawDesc), len(file_points_api_points_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   4,
+			NumMessages:   8,
 			NumExtensions: 0,
 			NumServices:   1,
 		},

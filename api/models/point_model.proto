@@ -17,3 +17,18 @@ message PointsUpsertModel {
     double lati  = 3;
     double long  = 4;
 }
+
+message RoadModel {
+    double length = 1;
+    uint64 start_point = 2;
+    uint64 end_point = 3;
+}
+
+message PointWithRoadsModel {
+    uint64 id     = 1; 
+    string name   = 2;
+    string type   = 3;
+    double lati  = 4;
+    double long  = 5;
+    repeated RoadModel connected_roads = 6;
+}

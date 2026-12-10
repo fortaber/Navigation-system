@@ -8,7 +8,7 @@ database:
 
 kafka:
   host: "kafka"
-  port: 9092
+  port: 9094
   points_upsert_topic_name: "points_upsert"
   points_event_topic_name: "points_event"
 

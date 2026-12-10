@@ -1,6 +1,5 @@
 package pgstorage
 
-// Done
 import (
 	"context"
 	"fmt"
@@ -27,7 +26,11 @@ func NewPGStorge(connString string) (*PGstorage, error) {
 	storage := &PGstorage{
 		db: db,
 	}
-	err = storage.initTables()
+	err = storage.initTablePoints()
+	if err != nil {
+		return nil, err
+	}
+	err = storage.initTableRoads()
 	if err != nil {
 		return nil, err
 	}
@@ -35,7 +38,7 @@ func NewPGStorge(connString string) (*PGstorage, error) {
 	return storage, nil
 }
 
-func (s *PGstorage) initTables() error {
+func (s *PGstorage) initTablePoints() error {
 	sql := fmt.Sprintf(`
     CREATE TABLE IF NOT EXISTS %v (
         %v SERIAL PRIMARY KEY,
@@ -43,10 +46,25 @@ func (s *PGstorage) initTables() error {
         %v VARCHAR(255) NOT NULL,
         %v FLOAT(30) NOT NULL,
 		%v FLOAT(30) NOT NULL
-    )`, tableName, IDСolumnName, NameСolumnName, TypeСolumnName, LatitudeСolumnName, LongtudeСolumnName)
+    )`, points.tableName, points.idColumnName, points.nameColumnName, points.typeColumnName, points.latitudeColumnName, points.longitudeColumnName)
 	_, err := s.db.Exec(context.Background(), sql)
 	if err != nil {
-		return errors.Wrap(err, "initition tables")
+		return errors.Wrap(err, "initition table points")
+	}
+	return nil
+}
+
+func (s *PGstorage) initTableRoads() error {
+	sql := fmt.Sprintf(`
+    CREATE TABLE IF NOT EXISTS %v (
+        %v SERIAL PRIMARY KEY,
+        %v FLOAT(30) NOT NULL,
+        %v INTEGER NOT NULL,
+        %v INTEGER NOT NULL
+    )`, roads.tableName, roads.idColumnName, roads.lengthColumnName, roads.pointStartColumnName, roads.pointEndColumnName)
+	_, err := s.db.Exec(context.Background(), sql)
+	if err != nil {
+		return errors.Wrap(err, "initition table roads")
 	}
 	return nil
 }

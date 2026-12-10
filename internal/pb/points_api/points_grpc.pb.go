@@ -19,8 +19,10 @@ import (
 const _ = grpc.SupportPackageIsVersion9
 
 const (
-	PointsService_GetPointsByIDs_FullMethodName = "/points.service.v1.PointsService/GetPointsByIDs"
-	PointsService_UpsertPoints_FullMethodName   = "/points.service.v1.PointsService/UpsertPoints"
+	PointsService_GetPointsByIDs_FullMethodName        = "/points.service.v1.PointsService/GetPointsByIDs"
+	PointsService_UpsertPoints_FullMethodName          = "/points.service.v1.PointsService/UpsertPoints"
+	PointsService_GetPointWithRoadsByID_FullMethodName = "/points.service.v1.PointsService/GetPointWithRoadsByID"
+	PointsService_UpsertRoads_FullMethodName           = "/points.service.v1.PointsService/UpsertRoads"
 )
 
 // PointsServiceClient is the client API for PointsService service.
@@ -28,7 +30,9 @@ const (
 // For semantics around ctx use and closing/ending streaming RPCs, please refer to https://pkg.go.dev/google.golang.org/grpc/?tab=doc#ClientConn.NewStream.
 type PointsServiceClient interface {
 	GetPointsByIDs(ctx context.Context, in *GetPointsByIDsRequest, opts ...grpc.CallOption) (*GetPointsByIDsResponse, error)
-	UpsertPoints(ctx context.Context, in *GetPointsUpsertRequest, opts ...grpc.CallOption) (*GetPointsUpsertResponce, error)
+	UpsertPoints(ctx context.Context, in *PointsUpsertRequest, opts ...grpc.CallOption) (*PointsUpsertResponse, error)
+	GetPointWithRoadsByID(ctx context.Context, in *GetPointWithRoadsByIDRequest, opts ...grpc.CallOption) (*GetPointWithRoadsByIDResponse, error)
+	UpsertRoads(ctx context.Context, in *RoadsUpsertRequest, opts ...grpc.CallOption) (*RoadsUpsertResponse, error)
 }
 
 type pointsServiceClient struct {
@@ -49,10 +53,30 @@ func (c *pointsServiceClient) GetPointsByIDs(ctx context.Context, in *GetPointsB
 	return out, nil
 }
 
-func (c *pointsServiceClient) UpsertPoints(ctx context.Context, in *GetPointsUpsertRequest, opts ...grpc.CallOption) (*GetPointsUpsertResponce, error) {
+func (c *pointsServiceClient) UpsertPoints(ctx context.Context, in *PointsUpsertRequest, opts ...grpc.CallOption) (*PointsUpsertResponse, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(GetPointsUpsertResponce)
+	out := new(PointsUpsertResponse)
 	err := c.cc.Invoke(ctx, PointsService_UpsertPoints_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *pointsServiceClient) GetPointWithRoadsByID(ctx context.Context, in *GetPointWithRoadsByIDRequest, opts ...grpc.CallOption) (*GetPointWithRoadsByIDResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(GetPointWithRoadsByIDResponse)
+	err := c.cc.Invoke(ctx, PointsService_GetPointWithRoadsByID_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *pointsServiceClient) UpsertRoads(ctx context.Context, in *RoadsUpsertRequest, opts ...grpc.CallOption) (*RoadsUpsertResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(RoadsUpsertResponse)
+	err := c.cc.Invoke(ctx, PointsService_UpsertRoads_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
@@ -64,7 +88,9 @@ func (c *pointsServiceClient) UpsertPoints(ctx context.Context, in *GetPointsUps
 // for forward compatibility.
 type PointsServiceServer interface {
 	GetPointsByIDs(context.Context, *GetPointsByIDsRequest) (*GetPointsByIDsResponse, error)
-	UpsertPoints(context.Context, *GetPointsUpsertRequest) (*GetPointsUpsertResponce, error)
+	UpsertPoints(context.Context, *PointsUpsertRequest) (*PointsUpsertResponse, error)
+	GetPointWithRoadsByID(context.Context, *GetPointWithRoadsByIDRequest) (*GetPointWithRoadsByIDResponse, error)
+	UpsertRoads(context.Context, *RoadsUpsertRequest) (*RoadsUpsertResponse, error)
 	mustEmbedUnimplementedPointsServiceServer()
 }
 
@@ -78,8 +104,14 @@ type UnimplementedPointsServiceServer struct{}
 func (UnimplementedPointsServiceServer) GetPointsByIDs(context.Context, *GetPointsByIDsRequest) (*GetPointsByIDsResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method GetPointsByIDs not implemented")
 }
-func (UnimplementedPointsServiceServer) UpsertPoints(context.Context, *GetPointsUpsertRequest) (*GetPointsUpsertResponce, error) {
+func (UnimplementedPointsServiceServer) UpsertPoints(context.Context, *PointsUpsertRequest) (*PointsUpsertResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method UpsertPoints not implemented")
+}
+func (UnimplementedPointsServiceServer) GetPointWithRoadsByID(context.Context, *GetPointWithRoadsByIDRequest) (*GetPointWithRoadsByIDResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method GetPointWithRoadsByID not implemented")
+}
+func (UnimplementedPointsServiceServer) UpsertRoads(context.Context, *RoadsUpsertRequest) (*RoadsUpsertResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method UpsertRoads not implemented")
 }
 func (UnimplementedPointsServiceServer) mustEmbedUnimplementedPointsServiceServer() {}
 func (UnimplementedPointsServiceServer) testEmbeddedByValue()                       {}
@@ -121,7 +153,7 @@ func _PointsService_GetPointsByIDs_Handler(srv interface{}, ctx context.Context,
 }
 
 func _PointsService_UpsertPoints_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(GetPointsUpsertRequest)
+	in := new(PointsUpsertRequest)
 	if err := dec(in); err != nil {
 		return nil, err
 	}
@@ -133,7 +165,43 @@ func _PointsService_UpsertPoints_Handler(srv interface{}, ctx context.Context, d
 		FullMethod: PointsService_UpsertPoints_FullMethodName,
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(PointsServiceServer).UpsertPoints(ctx, req.(*GetPointsUpsertRequest))
+		return srv.(PointsServiceServer).UpsertPoints(ctx, req.(*PointsUpsertRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _PointsService_GetPointWithRoadsByID_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(GetPointWithRoadsByIDRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(PointsServiceServer).GetPointWithRoadsByID(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: PointsService_GetPointWithRoadsByID_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(PointsServiceServer).GetPointWithRoadsByID(ctx, req.(*GetPointWithRoadsByIDRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _PointsService_UpsertRoads_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(RoadsUpsertRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(PointsServiceServer).UpsertRoads(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: PointsService_UpsertRoads_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(PointsServiceServer).UpsertRoads(ctx, req.(*RoadsUpsertRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -152,6 +220,14 @@ var PointsService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "UpsertPoints",
 			Handler:    _PointsService_UpsertPoints_Handler,
+		},
+		{
+			MethodName: "GetPointWithRoadsByID",
+			Handler:    _PointsService_GetPointWithRoadsByID_Handler,
+		},
+		{
+			MethodName: "UpsertRoads",
+			Handler:    _PointsService_UpsertRoads_Handler,
 		},
 	},
 	Streams:  []grpc.StreamDesc{},

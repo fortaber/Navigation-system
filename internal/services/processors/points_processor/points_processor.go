@@ -4,19 +4,21 @@ import (
 	"context"
 
 	"github.com/fortaber/Navigation-system/internal/models"
+	pointsproducer "github.com/fortaber/Navigation-system/internal/producer/points_producer"
 )
 
 type pointsService interface {
-	UpsertPoints(ctx context.Context, point []*models.Point) error
-	//getByID?
+	GetPointWithRoadsByID(ctx context.Context, ID uint64) (*models.PointWithRoads, error)
 }
 
 type PointsProcessor struct {
-	pointsService pointsService
+	pointsService           pointsService
+	pointswithroadsproducer *pointsproducer.PointsWithRoadsProducer
 }
 
-func NewPointsProcessor(pointsService pointsService) *PointsProcessor {
+func NewPointsProcessor(pointsService pointsService, pointswithroadsproducer *pointsproducer.PointsWithRoadsProducer) *PointsProcessor {
 	return &PointsProcessor{
-		pointsService: pointsService,
+		pointsService:           pointsService,
+		pointswithroadsproducer: pointswithroadsproducer,
 	}
 }

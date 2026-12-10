@@ -9,7 +9,7 @@ import (
 	"os"
 
 	server "github.com/fortaber/Navigation-system/internal/api/points_service_api"
-	pointsupsertconsumer "github.com/fortaber/Navigation-system/internal/consumer/points_upsert_consumer"
+	pointsupsertconsumer "github.com/fortaber/Navigation-system/internal/consumer/points_consumer"
 	"github.com/fortaber/Navigation-system/internal/pb/points_api"
 
 	"github.com/go-chi/chi/v5"
@@ -19,7 +19,7 @@ import (
 	"google.golang.org/grpc/credentials/insecure"
 )
 
-func AppRun(api server.PointsServiceAPI, pointsUpsertConsumer *pointsupsertconsumer.PointsUpsertConsumer) {
+func AppRun(api server.PointsServiceAPI, pointsUpsertConsumer *pointsupsertconsumer.GetPointsWithRoadsConsumer) {
 	go pointsUpsertConsumer.Consume(context.Background())
 	go func() {
 		if err := runGRPCServer(api); err != nil {

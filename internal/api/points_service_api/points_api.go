@@ -10,6 +10,8 @@ import (
 type pointsService interface {
 	GetPointsByIDs(ctx context.Context, IDs []uint64) ([]*models.Point, error)
 	UpsertPoints(ctx context.Context, points []*models.Point) error
+	GetPointWithRoadsByID(ctx context.Context, ID uint64) (*models.PointWithRoads, error)
+	UpsertRoads(ctx context.Context, roads []*models.Road) error
 }
 
 // PointsServiceAPI реализует grpc PointsServiceServer

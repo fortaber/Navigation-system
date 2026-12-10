@@ -165,6 +165,150 @@ func (x *PointsUpsertModel) GetLong() float64 {
 	return 0
 }
 
+type RoadModel struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Length        float64                `protobuf:"fixed64,1,opt,name=length,proto3" json:"length,omitempty"`
+	StartPoint    uint64                 `protobuf:"varint,2,opt,name=start_point,json=startPoint,proto3" json:"start_point,omitempty"`
+	EndPoint      uint64                 `protobuf:"varint,3,opt,name=end_point,json=endPoint,proto3" json:"end_point,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *RoadModel) Reset() {
+	*x = RoadModel{}
+	mi := &file_models_point_model_proto_msgTypes[2]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *RoadModel) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*RoadModel) ProtoMessage() {}
+
+func (x *RoadModel) ProtoReflect() protoreflect.Message {
+	mi := &file_models_point_model_proto_msgTypes[2]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use RoadModel.ProtoReflect.Descriptor instead.
+func (*RoadModel) Descriptor() ([]byte, []int) {
+	return file_models_point_model_proto_rawDescGZIP(), []int{2}
+}
+
+func (x *RoadModel) GetLength() float64 {
+	if x != nil {
+		return x.Length
+	}
+	return 0
+}
+
+func (x *RoadModel) GetStartPoint() uint64 {
+	if x != nil {
+		return x.StartPoint
+	}
+	return 0
+}
+
+func (x *RoadModel) GetEndPoint() uint64 {
+	if x != nil {
+		return x.EndPoint
+	}
+	return 0
+}
+
+type PointWithRoadsModel struct {
+	state          protoimpl.MessageState `protogen:"open.v1"`
+	Id             uint64                 `protobuf:"varint,1,opt,name=id,proto3" json:"id,omitempty"`
+	Name           string                 `protobuf:"bytes,2,opt,name=name,proto3" json:"name,omitempty"`
+	Type           string                 `protobuf:"bytes,3,opt,name=type,proto3" json:"type,omitempty"`
+	Lati           float64                `protobuf:"fixed64,4,opt,name=lati,proto3" json:"lati,omitempty"`
+	Long           float64                `protobuf:"fixed64,5,opt,name=long,proto3" json:"long,omitempty"`
+	ConnectedRoads []*RoadModel           `protobuf:"bytes,6,rep,name=connected_roads,json=connectedRoads,proto3" json:"connected_roads,omitempty"`
+	unknownFields  protoimpl.UnknownFields
+	sizeCache      protoimpl.SizeCache
+}
+
+func (x *PointWithRoadsModel) Reset() {
+	*x = PointWithRoadsModel{}
+	mi := &file_models_point_model_proto_msgTypes[3]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *PointWithRoadsModel) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*PointWithRoadsModel) ProtoMessage() {}
+
+func (x *PointWithRoadsModel) ProtoReflect() protoreflect.Message {
+	mi := &file_models_point_model_proto_msgTypes[3]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use PointWithRoadsModel.ProtoReflect.Descriptor instead.
+func (*PointWithRoadsModel) Descriptor() ([]byte, []int) {
+	return file_models_point_model_proto_rawDescGZIP(), []int{3}
+}
+
+func (x *PointWithRoadsModel) GetId() uint64 {
+	if x != nil {
+		return x.Id
+	}
+	return 0
+}
+
+func (x *PointWithRoadsModel) GetName() string {
+	if x != nil {
+		return x.Name
+	}
+	return ""
+}
+
+func (x *PointWithRoadsModel) GetType() string {
+	if x != nil {
+		return x.Type
+	}
+	return ""
+}
+
+func (x *PointWithRoadsModel) GetLati() float64 {
+	if x != nil {
+		return x.Lati
+	}
+	return 0
+}
+
+func (x *PointWithRoadsModel) GetLong() float64 {
+	if x != nil {
+		return x.Long
+	}
+	return 0
+}
+
+func (x *PointWithRoadsModel) GetConnectedRoads() []*RoadModel {
+	if x != nil {
+		return x.ConnectedRoads
+	}
+	return nil
+}
+
 var File_models_point_model_proto protoreflect.FileDescriptor
 
 const file_models_point_model_proto_rawDesc = "" +
@@ -180,7 +324,19 @@ const file_models_point_model_proto_rawDesc = "" +
 	"\x04name\x18\x01 \x01(\tR\x04name\x12\x12\n" +
 	"\x04type\x18\x02 \x01(\tR\x04type\x12\x12\n" +
 	"\x04lati\x18\x03 \x01(\x01R\x04lati\x12\x12\n" +
-	"\x04long\x18\x04 \x01(\x01R\x04longB:Z8github.com/fortaber/Navigation-system/internal/pb/modelsb\x06proto3"
+	"\x04long\x18\x04 \x01(\x01R\x04long\"a\n" +
+	"\tRoadModel\x12\x16\n" +
+	"\x06length\x18\x01 \x01(\x01R\x06length\x12\x1f\n" +
+	"\vstart_point\x18\x02 \x01(\x04R\n" +
+	"startPoint\x12\x1b\n" +
+	"\tend_point\x18\x03 \x01(\x04R\bendPoint\"\xbb\x01\n" +
+	"\x13PointWithRoadsModel\x12\x0e\n" +
+	"\x02id\x18\x01 \x01(\x04R\x02id\x12\x12\n" +
+	"\x04name\x18\x02 \x01(\tR\x04name\x12\x12\n" +
+	"\x04type\x18\x03 \x01(\tR\x04type\x12\x12\n" +
+	"\x04lati\x18\x04 \x01(\x01R\x04lati\x12\x12\n" +
+	"\x04long\x18\x05 \x01(\x01R\x04long\x12D\n" +
+	"\x0fconnected_roads\x18\x06 \x03(\v2\x1b.points.models.v1.RoadModelR\x0econnectedRoadsB:Z8github.com/fortaber/Navigation-system/internal/pb/modelsb\x06proto3"
 
 var (
 	file_models_point_model_proto_rawDescOnce sync.Once
@@ -194,17 +350,20 @@ func file_models_point_model_proto_rawDescGZIP() []byte {
 	return file_models_point_model_proto_rawDescData
 }
 
-var file_models_point_model_proto_msgTypes = make([]protoimpl.MessageInfo, 2)
+var file_models_point_model_proto_msgTypes = make([]protoimpl.MessageInfo, 4)
 var file_models_point_model_proto_goTypes = []any{
-	(*PointsModel)(nil),       // 0: points.models.v1.PointsModel
-	(*PointsUpsertModel)(nil), // 1: points.models.v1.PointsUpsertModel
+	(*PointsModel)(nil),         // 0: points.models.v1.PointsModel
+	(*PointsUpsertModel)(nil),   // 1: points.models.v1.PointsUpsertModel
+	(*RoadModel)(nil),           // 2: points.models.v1.RoadModel
+	(*PointWithRoadsModel)(nil), // 3: points.models.v1.PointWithRoadsModel
 }
 var file_models_point_model_proto_depIdxs = []int32{
-	0, // [0:0] is the sub-list for method output_type
-	0, // [0:0] is the sub-list for method input_type
-	0, // [0:0] is the sub-list for extension type_name
-	0, // [0:0] is the sub-list for extension extendee
-	0, // [0:0] is the sub-list for field type_name
+	2, // 0: points.models.v1.PointWithRoadsModel.connected_roads:type_name -> points.models.v1.RoadModel
+	1, // [1:1] is the sub-list for method output_type
+	1, // [1:1] is the sub-list for method input_type
+	1, // [1:1] is the sub-list for extension type_name
+	1, // [1:1] is the sub-list for extension extendee
+	0, // [0:1] is the sub-list for field type_name
 }
 
 func init() { file_models_point_model_proto_init() }
@@ -218,7 +377,7 @@ func file_models_point_model_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_models_point_model_proto_rawDesc), len(file_models_point_model_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   2,
+			NumMessages:   4,
 			NumExtensions: 0,
 			NumServices:   0,
 		},

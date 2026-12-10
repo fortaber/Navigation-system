@@ -1,4 +1,4 @@
-package pointsupsertconsumer
+package pointsconsumer
 
 import (
 	"context"
@@ -6,11 +6,10 @@ import (
 	"log/slog"
 	"time"
 
-	"github.com/fortaber/Navigation-system/internal/models"
 	"github.com/segmentio/kafka-go"
 )
 
-func (c *PointsUpsertConsumer) Consume(ctx context.Context) {
+func (c *GetPointsWithRoadsConsumer) Consume(ctx context.Context) {
 	r := kafka.NewReader(kafka.ReaderConfig{
 		Brokers:           c.kafkaBroker,
 		GroupID:           "PointsService_group",
@@ -24,14 +23,15 @@ func (c *PointsUpsertConsumer) Consume(ctx context.Context) {
 		msg, err := r.ReadMessage(ctx)
 		if err != nil {
 			slog.Error("PointsUpsertConsumer.consume error", "error", err.Error())
+			continue
 		}
-		var point *models.Point
-		err = json.Unmarshal(msg.Value, &point)
+		var pointId uint64
+		err = json.Unmarshal(msg.Value, &pointId)
 		if err != nil {
 			slog.Error("parce", "error", err)
 			continue
 		}
-		err = c.pointsProcessor.Handle(ctx, point)
+		err = c.pointsProcessor.Handle(ctx, pointId)
 		if err != nil {
 			slog.Error("Handle", "error", err)
 		}

@@ -20,6 +20,8 @@ services:
         condition: service_healthy
       postgres:
         condition: service_healthy
+      kafka:
+        condition: service_healthy
     networks:
       - nav-sys-net
 
@@ -95,11 +97,17 @@ services:
       - KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR=1
       - KAFKA_GROUP_INITIAL_REBALANCE_DELAY_MS=0
       # - KAFKA_LOG_DIRS=/kafka/kafka-logs
+      - KAFKA_AUTO_CREATE_TOPICS_ENABLE=true
     ports:
       - "9092:9092"
       - "9094:9094"
     volumes:
       - kafka_data:/kafka/kafka-logs
+    healthcheck:
+      test: ["CMD-SHELL", "/opt/kafka/bin/kafka-broker-api-versions.sh --bootstrap-server localhost:9094 >/dev/null 2>&1",]
+      interval: 5s
+      timeout: 5s
+      retries: 3
     networks:
       - nav-sys-net
 
