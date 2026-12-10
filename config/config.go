@@ -10,6 +10,7 @@ import (
 type Config struct {
 	Database DatabaseConfig `yaml:"database"`
 	Kafka    KafkaConfig    `yaml:"kafka"`
+	Redis    RedisConfig    `yaml:"redis"`
 }
 
 type DatabaseConfig struct {
@@ -22,10 +23,18 @@ type DatabaseConfig struct {
 }
 
 type KafkaConfig struct {
-	Host                  string `yaml:"host"`
-	Port                  int    `yaml:"port"`
-	PointsUpsertTopicName string `yaml:"points_upsert_topic_name"`
-	PointsEventTopicName  string `yaml:"points_event_topic_name"`
+	Host                       string `yaml:"host"`
+	Port                       int    `yaml:"port"`
+	GetPointWithRoadsTopicName string `yaml:"get_point_with_roads_topic_name"`
+	PointWithRoadsTopicName    string `yaml:"point_with_roads_topic_name"`
+}
+
+type RedisConfig struct {
+	Host            string `yaml:"host"`
+	Port            string `yaml:"port"`
+	Username        string `yaml:"username"`
+	Password        string `yaml:"password"`
+	Database_number int    `yaml:"database_number"`
 }
 
 func LoadConfig(filename string) (*Config, error) {

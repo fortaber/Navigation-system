@@ -9,5 +9,5 @@ import (
 
 func InitPointsWithRoadsProducer(cfg *config.Config) *pointsproducer.PointsWithRoadsProducer {
 	kafkaBrockers := []string{fmt.Sprintf("%v:%v", cfg.Kafka.Host, cfg.Kafka.Port)}
-	return pointsproducer.NewPointsWithRoadsProducer(kafkaBrockers, cfg.Kafka.PointsEventTopicName)
+	return pointsproducer.NewPointsWithRoadsProducer(kafkaBrockers, cfg.Kafka.PointWithRoadsTopicName)
 }

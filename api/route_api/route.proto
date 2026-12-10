@@ -1,0 +1,38 @@
+syntax = "proto3";
+package route.service.v1;
+option go_package = "github.com/fortaber/Navigation-system/internal/pb/route_api";
+import "models/route_model.proto";
+import "google/api/annotations.proto";
+
+service RouteService {
+    rpc BuildRoute(BuildRouteRequest) returns (BuildRouteResponse) {
+        option (google.api.http) = {
+            post: "/route/build"
+            body: "*"
+        };
+    }
+
+    rpc GetRouteByKey(GetRouteByKeyRequest) returns (GetRouteByKeyResponse) {
+        option (google.api.http) = {
+            post: "/route/get-route-by-key"
+            body: "*"
+        };
+    }
+};
+
+message BuildRouteRequest {
+    uint64 start_point = 1;
+    uint64 end_point = 2;
+}
+
+message BuildRouteResponse {
+    route.models.v1.RouteModel route = 1;
+}
+
+message GetRouteByKeyRequest {
+    string key = 1;
+}
+
+message GetRouteByKeyResponse {
+    route.models.v1.RouteModel route = 1;
+}

@@ -4,7 +4,7 @@ services:
       context: .
       dockerfile: dockerfile
       args:
-        SERVICE: app
+        SERVICE: points_app
     container_name: points-service
     restart: unless-stopped
     ports:
@@ -25,25 +25,31 @@ services:
     networks:
       - nav-sys-net
 
-  # map-service:
-  #   build:
-  #     context: .
-  #     dockerfile: deployments/docker/app.Dockerfile
-  #     args:
-  #       SERVICE: map-service
-  #   container_name: map-service
-  #   restart: unless-stopped
-  #   ports:
-  #     - "8080:8080"
-  #   environment:
-  #     - VARIABLE=value
-  #   depends_on:
-  #     redis:
-  #       condition: service_healthy
-  #     postgres:
-  #       condition: service_healthy
-  #   networks:
-  #     - nav-sys-net
+  route-service:
+    build:
+      context: .
+      dockerfile: dockerfile
+      args:
+        SERVICE: route_app
+    container_name: route-service
+    restart: unless-stopped
+    ports:
+      - "8081:8080"
+    volumes:
+      - ./config.yaml:/app/config.yaml:ro
+      - ./internal/pb/swagger/route_api/route.swagger.json:/app/route.swagger.json:ro
+    environment:
+      - configPath=/app/config.yaml
+      - swaggerPath=/app/route.swagger.json
+    depends_on:
+      redis:
+        condition: service_healthy
+      postgres:
+        condition: service_healthy
+      kafka:
+        condition: service_healthy
+    networks:
+      - nav-sys-net
 
   redis:
     image: redis:7-alpine
@@ -117,7 +123,7 @@ services:
     depends_on:
       - kafka
     ports:
-      - "8081:8080"
+      - "8082:8080"
     environment:
       - KAFKA_CLUSTERS_0_BOOTSTRAP_SERVERS=kafka:9094  # Используем внутренний порт
       - KAFKA_CLUSTERS_0_NAME=kraft

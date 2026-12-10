@@ -10,5 +10,5 @@ import (
 
 func InitPointsWithRoadsConsumer(cfg *config.Config, pointsProcessor *pointsprocessor.PointsProcessor) *pointswithroadsconsumer.GetPointsWithRoadsConsumer {
 	kafkaBrockers := []string{fmt.Sprintf("%v:%v", cfg.Kafka.Host, cfg.Kafka.Port)}
-	return pointswithroadsconsumer.NewGetPointsWithRoadsConsumer(pointsProcessor, kafkaBrockers, cfg.Kafka.PointsUpsertTopicName)
+	return pointswithroadsconsumer.NewGetPointsWithRoadsConsumer(pointsProcessor, kafkaBrockers, cfg.Kafka.GetPointWithRoadsTopicName)
 }

@@ -19,20 +19,20 @@ import (
 	"google.golang.org/grpc/credentials/insecure"
 )
 
-func AppRun(api server.PointsServiceAPI, pointsUpsertConsumer *pointsupsertconsumer.GetPointsWithRoadsConsumer) {
+func PointsAppRun(api server.PointsServiceAPI, pointsUpsertConsumer *pointsupsertconsumer.GetPointsWithRoadsConsumer) {
 	go pointsUpsertConsumer.Consume(context.Background())
 	go func() {
-		if err := runGRPCServer(api); err != nil {
+		if err := runPointsGRPCServer(api); err != nil {
 			panic(fmt.Errorf("failed to run gRPC server: %v", err))
 		}
 	}()
 
-	if err := runGatewayServer(); err != nil {
+	if err := runPointsGatewayServer(); err != nil {
 		panic(fmt.Errorf("failed to run gateway server: %v", err))
 	}
 }
 
-func runGRPCServer(api server.PointsServiceAPI) error {
+func runPointsGRPCServer(api server.PointsServiceAPI) error {
 	lis, err := net.Listen("tcp", ":50051")
 	if err != nil {
 		return err
@@ -45,7 +45,7 @@ func runGRPCServer(api server.PointsServiceAPI) error {
 	return s.Serve(lis)
 }
 
-func runGatewayServer() error {
+func runPointsGatewayServer() error {
 	ctx := context.Background()
 	ctx, cancel := context.WithCancel(ctx)
 	defer cancel()

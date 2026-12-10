@@ -6,11 +6,16 @@
 или\
 `bash ./scripts/generate.sh`
 
+
+`$env:Path = 'C:\Program Files\Git\bin;' + $env:Path`\
+`$env:Path = 'C:\Users\kb123\Downloads\protoc\bin;' + $env:Path`
+
+
 Swagger запускается на 
 http://localhost:8080/docs/index.html
 
 Kafka UI на 
-http://localhost:8081/
+http://localhost:8082/
 
 ## Как работает проект
 8080 rest api listener\
@@ -59,7 +64,6 @@ Lati           float64
 ConnectedRoads []Road
 
 Задачи
-0. Подключить сервис точек к kafka
 1. Подключить сервис маршрутов к redis
 2. Сделать логику сервиса для маршрутов
 3. Подключить сервис маршрутов к kafka

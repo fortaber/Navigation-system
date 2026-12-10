@@ -9,10 +9,14 @@ database:
 kafka:
   host: "kafka"
   port: 9094
-  points_upsert_topic_name: "points_upsert"
-  points_event_topic_name: "points_event"
+  get_point_with_roads_topic_name: "get_point_with_roads"
+  point_with_roads_topic_name: "point_with_roads"
 
-GroupServiceSettings:
-  httpAddr: ""
-  maxNameLen: ""
+redis:
+  host: "redis"
+  port: 6379
+  username: "default"
+  password: ""
+  database_number: 0
+
   

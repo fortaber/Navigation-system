@@ -6,6 +6,10 @@ generate-api:
 up:
 	docker compose up -d
 
+.PHONY: up-ser
+up-ser:
+	docker compose up -d points-service route-service
+
 .PHONY: down
 down:
 	docker compose down
@@ -20,4 +24,4 @@ mock:
 
 .PHONY: build
 build:
-	docker compose build points-service
+	docker compose build points-service route-service

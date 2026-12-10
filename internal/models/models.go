@@ -23,3 +23,9 @@ type PointWithRoads struct {
 	Lati           float64
 	ConnectedRoads []Road
 }
+
+type Route struct {
+	Key    string
+	Length float64
+	Points []Point
+}

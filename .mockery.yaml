@@ -7,3 +7,11 @@ packages:
             structname: "{{.InterfaceName}}"
         interfaces:
             PointsStorage:
+    github.com/fortaber/Navigation-system/internal/services/route_service:
+        config:
+            dir: "{{.InterfaceDir}}/mocks"
+            filename: "mocks.go"
+            pkgname: "mocks"
+            structname: "{{.InterfaceName}}"
+        interfaces:
+            RouteStorage:

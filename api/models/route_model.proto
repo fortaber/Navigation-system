@@ -1,0 +1,12 @@
+syntax = "proto3";
+
+package  route.models.v1;
+option go_package = "github.com/fortaber/Navigation-system/internal/pb/models";
+
+import "models/point_model.proto";
+
+message RouteModel {
+    string key    = 1;
+    uint64 length = 2;
+    repeated points.models.v1.PointsModel points = 3;
+}
